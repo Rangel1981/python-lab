@@ -1,21 +1,25 @@
+=== RESUMO GERAL ===
+Quantidade total de chamados: 10
+---------------------------------------------
+
 === RELATÓRIO DE CHAMADOS (PRIORIDADE ALTA) ===
 Total encontrado: 4
 ---------------------------------------------
 
-ID: 1 | Título: 
- Status: aberto
+ID: 1 | Descrição: Impressora não imprime
+Status: aberto
 ---------------------------------------------
 
-ID: 4 | Título: 
- Status: aberto
+ID: 4 | Descrição: Sem acesso à rede
+Status: aberto
 ---------------------------------------------
 
-ID: 7 | Título: 
- Status: em andamento
+ID: 7 | Descrição: Erro ao salvar relatório
+Status: em andamento
 ---------------------------------------------
 
-ID: 10 | Título: 
- Status: aberto
+ID: 10 | Descrição: Impressora sem papel travada
+Status: aberto
 ---------------------------------------------
 
 
@@ -23,15 +27,15 @@ ID: 10 | Título:
 Total encontrado: 3
 ---------------------------------------------
 
-ID: 3 | Título: 
+ID: 3 | Descrição: Sistema lento ao abrir
 Status: em andamento
 ---------------------------------------------
 
-ID: 7 | Título: 
+ID: 7 | Descrição: Erro ao salvar relatório
 Status: em andamento
 ---------------------------------------------
 
-ID: 9 | Título: 
+ID: 9 | Descrição: Atualizar navegador
 Status: em andamento
 ---------------------------------------------
 
@@ -40,15 +44,15 @@ Status: em andamento
 Total encontrado: 3
 ---------------------------------------------
 
-ID: 2 | Título: 
+ID: 2 | Descrição: Mouse sem resposta
 Status: fechado
 ---------------------------------------------
 
-ID: 5 | Título: 
+ID: 5 | Descrição: Trocar toner da impressora
 Status: fechado
 ---------------------------------------------
 
-ID: 8 | Título: 
+ID: 8 | Descrição: Teclado com falhas
 Status: fechado
 ---------------------------------------------
 
@@ -57,24 +61,19 @@ Status: fechado
 Total encontrado: 4
 ---------------------------------------------
 
-ID: 1 | Título: 
+ID: 1 | Descrição: Impressora não imprime
 Status: aberto
 ---------------------------------------------
 
-ID: 4 | Título: 
+ID: 4 | Descrição: Sem acesso à rede
 Status: aberto
 ---------------------------------------------
 
-ID: 6 | Título: 
+ID: 6 | Descrição: Monitor piscando
 Status: aberto
 ---------------------------------------------
 
-ID: 10 | Título: 
+ID: 10 | Descrição: Impressora sem papel travada
 Status: aberto
----------------------------------------------
-
-
-=== RELATÓRIO DE CHAMADOS (QUANTIDADE) ===
-Total encontrado: 10
 ---------------------------------------------
 
