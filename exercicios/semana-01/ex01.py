@@ -8,6 +8,10 @@ arquivo_saida = pasta_atual / "relatorio.txt"
 
 dados = pd.read_csv(arquivo_entrada, sep=",", encoding="utf-8")
 
+quantidade_por_status = {}
+for status in dados["status"]:
+    quantidade_por_status[status] = quantidade_por_status.get(status, 0) + 1
+
 # Padroniza nomes das colunas e limpa espaços extras nos textos
 dados.columns = dados.columns.str.strip().str.lower()
 dados["prioridade"] = dados["prioridade"].astype(str).str.strip().str.lower()
@@ -48,6 +52,10 @@ with open(arquivo_saida, "w", encoding="utf-8") as f:
     f.write("=== RESUMO GERAL ===\n")
     f.write(f"Quantidade total de chamados: {total_chamados}\n")
     f.write("-" * 45 + "\n")
+
+    f.write("\n=== QUANTIDADE POR STATUS ===\n")
+    for status, qtd in quantidade_por_status.items():
+        f.write(f"{status}: {qtd}\n")
 
     escrever_secao(f, "PRIORIDADE ALTA", chamados_alta)
     escrever_secao(f, "EM ANDAMENTO", chamados_andamento)

@@ -2,6 +2,11 @@
 Quantidade total de chamados: 10
 ---------------------------------------------
 
+=== QUANTIDADE POR STATUS ===
+aberto: 4
+fechado: 3
+em andamento: 3
+
 === RELATÓRIO DE CHAMADOS (PRIORIDADE ALTA) ===
 Total encontrado: 4
 ---------------------------------------------
