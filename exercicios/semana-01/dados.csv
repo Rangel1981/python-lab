@@ -1,0 +1,11 @@
+id,descricao,prioridade,status,setor
+1,Impressora não imprime,alta,aberto,Administrativo
+2,Mouse sem resposta,baixa,fechado,Financeiro
+3,Sistema lento ao abrir,media,em andamento,Atendimento
+4,Sem acesso à rede,alta,aberto,Logística
+5,Trocar toner da impressora,media,fechado,Administrativo
+6,Monitor piscando,baixa,aberto,Financeiro
+7,Erro ao salvar relatório,alta,em andamento,Atendimento
+8,Teclado com falhas,media,fechado,RH
+9,Atualizar navegador,baixa,em andamento,Logística
+10,Impressora sem papel travada,alta,aberto,Administrativo

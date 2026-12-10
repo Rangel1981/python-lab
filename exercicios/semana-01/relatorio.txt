@@ -1,0 +1,80 @@
+=== RELATÓRIO DE CHAMADOS (PRIORIDADE ALTA) ===
+Total encontrado: 4
+---------------------------------------------
+
+ID: 1 | Título: 
+ Status: aberto
+---------------------------------------------
+
+ID: 4 | Título: 
+ Status: aberto
+---------------------------------------------
+
+ID: 7 | Título: 
+ Status: em andamento
+---------------------------------------------
+
+ID: 10 | Título: 
+ Status: aberto
+---------------------------------------------
+
+
+=== RELATÓRIO DE CHAMADOS (EM ANDAMENTO) ===
+Total encontrado: 3
+---------------------------------------------
+
+ID: 3 | Título: 
+Status: em andamento
+---------------------------------------------
+
+ID: 7 | Título: 
+Status: em andamento
+---------------------------------------------
+
+ID: 9 | Título: 
+Status: em andamento
+---------------------------------------------
+
+
+=== RELATÓRIO DE CHAMADOS (FECHADOS) ===
+Total encontrado: 3
+---------------------------------------------
+
+ID: 2 | Título: 
+Status: fechado
+---------------------------------------------
+
+ID: 5 | Título: 
+Status: fechado
+---------------------------------------------
+
+ID: 8 | Título: 
+Status: fechado
+---------------------------------------------
+
+
+=== RELATÓRIO DE CHAMADOS (ABERTO) ===
+Total encontrado: 4
+---------------------------------------------
+
+ID: 1 | Título: 
+Status: aberto
+---------------------------------------------
+
+ID: 4 | Título: 
+Status: aberto
+---------------------------------------------
+
+ID: 6 | Título: 
+Status: aberto
+---------------------------------------------
+
+ID: 10 | Título: 
+Status: aberto
+---------------------------------------------
+
+
+=== RELATÓRIO DE CHAMADOS (QUANTIDADE) ===
+Total encontrado: 10
+---------------------------------------------
+
