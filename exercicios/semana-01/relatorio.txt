@@ -1,8 +1,8 @@
 === RESUMO GERAL ===
 Quantidade total de chamados: 10
 - PRIORIDADE ALTA: 4
-- EM ANDANMENTO: 3
-- FECHADO: 3
+- EM ANDAMENTO: 3
+- FECHADOS: 3
 - ABERTO: 4
 ---------------------------------------------
 
@@ -32,7 +32,7 @@ Status: aberto
 ---------------------------------------------
 
 
-=== RELATÓRIO DE CHAMADOS (EM ANDANMENTO) ===
+=== RELATÓRIO DE CHAMADOS (EM ANDAMENTO) ===
 Total encontrado: 3
 ---------------------------------------------
 
@@ -49,7 +49,7 @@ Status: em andamento
 ---------------------------------------------
 
 
-=== RELATÓRIO DE CHAMADOS (FECHADO) ===
+=== RELATÓRIO DE CHAMADOS (FECHADOS) ===
 Total encontrado: 3
 ---------------------------------------------
 
