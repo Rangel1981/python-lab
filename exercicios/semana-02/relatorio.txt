@@ -1,0 +1,20 @@
+=== RELATÓRIO DE CHAMADOS ===
+Total geral: 10
+Pendentes (status != fechado): 7
+  - Abertos: 4
+  - Em andamento: 3
+  - Fechados: 3
+  - Outros status: 0
+
+--- BUSCA POR ID ---
+ID 99: Chamado não encontrado
+ID 2: {'id': 2, 'descricao': 'Mouse sem resposta', 'prioridade': 'baixa', 'status': 'fechado', 'setor': 'Financeiro'}
+
+--- CHAMADOS FILTRADOS (ORDENADOS POR PRIORIDADE) ---
+{'id': 1, 'descricao': 'Impressora não imprime', 'prioridade': 'alta', 'status': 'aberto', 'setor': 'Administrativo'}
+{'id': 4, 'descricao': 'Sem acesso à rede', 'prioridade': 'alta', 'status': 'aberto', 'setor': 'Logística'}
+{'id': 7, 'descricao': 'Erro ao salvar relatório', 'prioridade': 'alta', 'status': 'em andamento', 'setor': 'Atendimento'}
+{'id': 10, 'descricao': 'Impressora sem papel travada', 'prioridade': 'alta', 'status': 'aberto', 'setor': 'Administrativo'}
+{'id': 3, 'descricao': 'Sistema lento ao abrir', 'prioridade': 'media', 'status': 'em andamento', 'setor': 'Atendimento'}
+{'id': 6, 'descricao': 'Monitor piscando', 'prioridade': 'baixa', 'status': 'aberto', 'setor': 'Financeiro'}
+{'id': 9, 'descricao': 'Atualizar navegador', 'prioridade': 'baixa', 'status': 'em andamento', 'setor': 'Logística'}
