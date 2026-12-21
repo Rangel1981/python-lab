@@ -1,71 +1,153 @@
 from pathlib import Path
 import pandas as pd
 
-# Ordena a lista de chamados com alta primeiro,
-# depois media, depois baixa, e mostra o resultado na tela,
-# um chamado por linha.
-
-caminho_csv = Path(__file__).parent / "dados.csv"
-df = pd.read_csv(caminho_csv, sep=",", encoding="utf-8")
-
-chamados = df.to_dict("records")
-
-ordem_prioridade = {"alta": 1, "media": 2, "média": 2, "baixa": 3}
-
-chamados_ordenados = sorted(
-    chamados,
-    key=lambda c: ordem_prioridade.get(str(c["prioridade"]).strip().lower(), 99),
-)
-
-for chamado in chamados_ordenados:
-    print(chamado)
-
-# atividade 2 -  pecorrer uma lista e fazer busca pelo id
+ORDEM_PRIORIDADE = {"alta": 1, "media": 2, "média": 2, "baixa": 3}
 
 
-def buscar_id(lista, id_procurado):
-    for item in lista:
-        if item["id"] == id_procurado:
+def carregar_dados(caminho_csv: Path) -> list[dict]:
+    """Lê o CSV de chamados e retorna uma lista de dicionários."""
+    df = pd.read_csv(caminho_csv, sep=",", encoding="utf-8")
+    return df.to_dict("records")
+
+
+def buscar_id(chamados: list[dict], id_procurado: int) -> dict | str:
+    """Busca um chamado pelo ID na lista."""
+    for item in chamados:
+        if item.get("id") == id_procurado:
             return item
     return "Chamado não encontrado"
 
 
-resultado = buscar_id(chamados, 99)
-resultado2 = buscar_id(chamados, 2)
-print("++++++++++++++++++++++++++++++++\n")
-print("=== RESULTAO DA ATIVIDADE 2====\n")
-print(resultado)
-print(resultado2)
+def filtrar_chamado(
+    chamados: list[dict],
+    excluir_status: str = "fechado",
+    prioridade: str | None = None,
+) -> list[dict]:
+    """Filtra chamados diferentes do status informado, opcionalmente por prioridade, e ordena."""
+    status_excluido = excluir_status.strip().lower()
+    prioridade_alvo = prioridade.strip().lower() if prioridade else None
 
-
-# atividade 3 - Criar uma nova lista com status diferente de fechado.
-# mostrar a quantidade de chamados
-
-
-def status_chamados(Lista_chamado) -> list[dict]:
     filtrados = []
-    qtd_abertos = 0
-    qtd_andamento = 0
+    for item in chamados:
+        status_atual = str(item.get("status", "")).strip().lower()
+        prioridade_atual = str(item.get("prioridade", "")).strip().lower()
 
-    for item in Lista_chamado:
-        status = item["status"].strip().lower()
+        if status_atual == status_excluido:
+            continue
+        if prioridade_alvo and prioridade_atual != prioridade_alvo:
+            continue
 
-        if status == "aberto":
-            filtrados.append(item)
-            qtd_abertos += 1
+        filtrados.append(item)
 
-        elif status == "em andamento":
-            filtrados.append(item)
-            qtd_andamento += 1
+    return sorted(
+        filtrados,
+        key=lambda c: ORDEM_PRIORIDADE.get(
+            str(c.get("prioridade", "")).strip().lower(), 99
+        ),
+    )
 
-    return filtrados, qtd_abertos, qtd_andamento
+
+def calcular_contagens(chamados: list[dict]) -> dict[str, int]:
+    """Calcula contagens por status e total de chamados."""
+    contagens = {
+        "total": len(chamados),
+        "aberto": 0,
+        "em andamento": 0,
+        "fechado": 0,
+        "outros": 0,
+    }
+
+    for item in chamados:
+        status = str(item.get("status", "")).strip().lower()
+        if status in ("aberto", "em andamento", "fechado"):
+            contagens[status] += 1
+        else:
+            contagens["outros"] += 1
+
+    contagens["pendentes"] = contagens["total"] - contagens["fechado"]
+    return contagens
 
 
-pendentes, abertos, em_andamento = status_chamados(chamados)
-print("++++++++++++++++++++++++++++++++\n")
-print("=== RESULTAO DA ATIVIDADE 3====\n")
-print(
-    f"Resultado esperado: {len(pendentes)} pendentes ({abertos} abertos + {em_andamento} em andamento)\n"
-)
-for item in pendentes:
-    print(item)
+def gerar_relatorio(
+    caminho_saida: Path,
+    todos_chamados: list[dict],
+    chamados_filtrados: list[dict],
+    contagens: dict[str, int],
+    busca_id_99: dict | str,
+    busca_id_2: dict | str,
+) -> Path:
+    """Escreve o resumo e os chamados filtrados em relatorio.txt."""
+    linhas = [
+        "=== RELATÓRIO DE CHAMADOS ===",
+        f"Total geral: {contagens['total']}",
+        f"Pendentes (status != fechado): {contagens['pendentes']}",
+        f"  - Abertos: {contagens['aberto']}",
+        f"  - Em andamento: {contagens['em andamento']}",
+        f"  - Fechados: {contagens['fechado']}",
+        f"  - Outros status: {contagens['outros']}",
+        "",
+        "--- BUSCA POR ID ---",
+        f"ID 99: {busca_id_99}",
+        f"ID 2: {busca_id_2}",
+        "",
+        "--- CHAMADOS FILTRADOS (ORDENADOS POR PRIORIDADE) ---",
+    ]
+
+    if chamados_filtrados:
+        for chamado in chamados_filtrados:
+            linhas.append(str(chamado))
+    else:
+        linhas.append("Nenhum chamado pendente encontrado.")
+
+    caminho_saida.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    return caminho_saida
+
+
+def main() -> None:
+    base_dir = Path(__file__).parent
+    caminho_csv = base_dir / "dados.csv"
+    caminho_txt = base_dir / "relatorio.txt"
+
+    chamados = carregar_dados(caminho_csv)
+    chamados_ordenados_todos = sorted(
+        chamados,
+        key=lambda c: ORDEM_PRIORIDADE.get(
+            str(c.get("prioridade", "")).strip().lower(), 99
+        ),
+    )
+
+    print("=== CHAMADOS ORDENADOS ===")
+    for chamado in chamados_ordenados_todos:
+        print(chamado)
+
+    resultado_99 = buscar_id(chamados, 99)
+    resultado_2 = buscar_id(chamados, 2)
+    print("\n=== RESULTADO DA ATIVIDADE 2 ===")
+    print(resultado_99)
+    print(resultado_2)
+
+    pendentes = filtrar_chamado(chamados, excluir_status="fechado")
+    contagens = calcular_contagens(chamados)
+
+    print("\n=== RESULTADO DA ATIVIDADE 3 ===")
+    print(
+        f"Resultado: {contagens['pendentes']} pendentes "
+        f"({contagens['aberto']} abertos + {contagens['em andamento']} em andamento + "
+        f"{contagens['outros']} outros)"
+    )
+    for item in pendentes:
+        print(item)
+
+    arquivo_gerado = gerar_relatorio(
+        caminho_saida=caminho_txt,
+        todos_chamados=chamados,
+        chamados_filtrados=pendentes,
+        contagens=contagens,
+        busca_id_99=resultado_99,
+        busca_id_2=resultado_2,
+    )
+    print(f"\nRelatório salvo em: {arquivo_gerado}")
+
+
+if __name__ == "__main__":
+    main()
