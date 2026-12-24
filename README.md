@@ -1,30 +1,20 @@
-# Projeto 1 — Organizador e Relatório de Chamados
+# python-lab
 
-Script em Python que lê um CSV de chamados fictícios, organiza os
-pendentes por prioridade, conta quantos existem em cada status e
-gera um relatório em texto.
+Repositório de estudos e projetos em Python de Arthur Rangel,
+estudante de Engenharia de Software na Cruzeiro do Sul, com foco
+em desenvolvimento backend.
 
-## Fluxo
+Aqui registro minha evolução prática: exercícios semanais de
+fundamentos e projetos de portfólio, sempre com código commitado.
 
-| Etapa        | Entrada               | O que acontece                                                  | Saída                       | Função               |
-| ------------ | --------------------- | --------------------------------------------------------------- | --------------------------- | -------------------- |
-| 1. Leitura   | dados.csv             | lê as linhas do arquivo CSV                                     | linhas em memória           | carregar_dados()     |
-| 2. Conversão | linhas do CSV         | transforma cada linha em um dicionário                          | lista de dicionários        | carregar_dados()     |
-| 3. Filtro    | lista de dicionários  | remove os fechados e ordena por prioridade (alta, média, baixa) | lista de pendentes ordenada | filtrar_chamado()    |
-| 4. Contagem  | lista de dicionários  | conta total, abertos, em andamento, fechados e pendentes        | dicionário de contagens     | calcular_contagens() |
-| 5. Relatório | pendentes + contagens | escreve o resumo e os chamados filtrados em texto               | relatorio.txt               | gerar_relatorio()    |
+## Estrutura
 
-## O que o script faz
+- `exercicios/semana-01` — funções, leitura de CSV e geração de relatório
+- `exercicios/semana-02` — listas, ordenação por prioridade, busca por ID e pendentes
+- `projeto-01` — Organizador e Relatório de Chamados
 
-- Ordena os chamados por prioridade
-- Busca um chamado pelo ID (retorna "Chamado não encontrado" se não existir)
-- Lista os chamados pendentes (status diferente de fechado)
-- Gera o arquivo relatorio.txt com o resumo
+## Projeto em destaque
 
-## Como rodar
-
-python ex01.py
-
-## Tecnologias
-
-Python, pandas, pathlib
+**Projeto 1 — Organizador e Relatório de Chamados**: script que lê
+um CSV de chamados fictícios, filtra os pendentes, conta por status
+e gera um relatório em texto. Detalhes em `projeto-01/README.md`.

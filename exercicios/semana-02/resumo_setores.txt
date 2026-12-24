@@ -1,0 +1,9 @@
+RESUMO DE CHAMADOS POR SETOR
+------------------------------
+Administrativo: 3
+Financeiro: 2
+Atendimento: 2
+Logística: 2
+RH: 1
+------------------------------
+Total: 10
